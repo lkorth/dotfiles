@@ -20,3 +20,22 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/.bin/zsh-sy
 rm -rf ~/.vim
 git clone https://github.com/gmarik/Vundle.vim.git ~/.vim/bundle/Vundle.vim
 vim +PluginInstall +qall
+
+# setup claude
+mkdir -p ~/.claude
+ln -sf $(pwd)/claude/statusline.sh ~/.claude/statusline.sh
+chmod +x ~/.claude/statusline.sh
+python3 -c "
+import json, os
+path = os.path.expanduser('~/.claude/settings.json')
+settings = {}
+if os.path.exists(path):
+    with open(path) as f:
+        try:
+            settings = json.load(f)
+        except json.JSONDecodeError:
+            pass
+settings['statusLine'] = {'type': 'command', 'command': '~/.claude/statusline.sh'}
+with open(path, 'w') as f:
+    json.dump(settings, f, indent=2)
+"
