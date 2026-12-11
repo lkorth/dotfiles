@@ -1,3 +1,0 @@
-#!/bin/bash
-
-python ~/.bin/script/convert_android_drawable.py "$@"
