@@ -1,0 +1,36 @@
+{
+  "name": "simple-english",
+  "displayName": "Simple English",
+  "description": "Plain English writing rules in the spirit of ASD-STE100. Trimmed copy of AminBlg/SimpleEnglish 2.1.1 (commit a6fcb4f): no Stop reply check, and the Markdown lint skips agent files.",
+  "version": "2.1.1-dotfiles.1",
+  "author": { "name": "AminBlg" },
+  "homepage": "https://github.com/AminBlg/SimpleEnglish",
+  "license": "MIT",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/hooks/simple-english-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading Simple English..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SIMPLE_ENGLISH_LINT_EXCLUDE=\"${SIMPLE_ENGLISH_LINT_EXCLUDE:-*/CLAUDE.md:*/AGENTS.md:*/SKILL.md}\" python3 \"${CLAUDE_PLUGIN_ROOT}/src/hooks/lint_hook.py\"",
+            "timeout": 10,
+            "statusMessage": "Simple English: checking the file..."
+          }
+        ]
+      }
+    ]
+  }
+}

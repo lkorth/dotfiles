@@ -1,0 +1,12 @@
+{
+  "name": "dotfiles",
+  "owner": { "name": "lkorth" },
+  "description": "Claude Code plugins kept in dotfiles.",
+  "plugins": [
+    {
+      "name": "simple-english",
+      "source": "./plugins/simple-english",
+      "description": "Plain English writing rules, trimmed copy of AminBlg/SimpleEnglish 2.1.1 without the Stop reply check."
+    }
+  ]
+}

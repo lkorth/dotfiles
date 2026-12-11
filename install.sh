@@ -39,3 +39,9 @@ settings['statusLine'] = {'type': 'command', 'command': '~/.claude/statusline.sh
 with open(path, 'w') as f:
     json.dump(settings, f, indent=2)
 "
+
+# Simple English writing plugin (trimmed copy in claude/plugins, no Stop reply check)
+if command -v claude >/dev/null; then
+  claude plugin marketplace add "$(pwd)/claude"
+  claude plugin install simple-english@dotfiles
+fi
