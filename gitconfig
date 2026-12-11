@@ -30,7 +30,7 @@
 [push]
   default = current
 [credential]
-  helper = cache
+  helper = cache --timeout 86400
 [rebase]
   autosquash = true
 [init]
