@@ -4,3 +4,5 @@ Thumbs.db
 
 # editor specific files
 .obsidian
+
+**/.claude/settings.local.json
