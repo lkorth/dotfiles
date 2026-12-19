@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Read stdin, encode to base64, and output OSC 52 sequence
+buf=$(cat | base64 | tr -d '\n')
+echo -ne "\e]52;c;${buf}\a"
