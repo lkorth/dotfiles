@@ -69,6 +69,24 @@ set smartcase                   " ... unless they contain at least one capital l
 "" Display
 set number                      " display line numbers on the left
 
+" Underline spelling mistakes instead of filling them with a bright background
+function! SoftenSpellHighlights()
+  highlight SpellBad   cterm=underline ctermfg=NONE ctermbg=NONE ctermul=167 gui=undercurl guisp=#d75f5f
+  highlight SpellCap   cterm=underline ctermfg=NONE ctermbg=NONE ctermul=110 gui=undercurl guisp=#87afd7
+  highlight SpellRare  cterm=underline ctermfg=NONE ctermbg=NONE ctermul=139 gui=undercurl guisp=#af87af
+  highlight SpellLocal cterm=underline ctermfg=NONE ctermbg=NONE ctermul=73  gui=undercurl guisp=#5fafaf
+endfunction
+augroup soft_spell
+  autocmd!
+  autocmd ColorScheme * call SoftenSpellHighlights()
+augroup END
+call SoftenSpellHighlights()
+
+" The screen and tmux terminfo entries lack the underline color code, so tell vim the code
+if exists('$TMUX') && empty(&t_AU)
+  let &t_AU = "\e[58:5:%dm"
+endif
+
 "" Shortcuts
 map <silent> <LocalLeader>nh :nohls<CR>
 noremap <UP> <NOP>
