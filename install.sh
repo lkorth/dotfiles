@@ -39,6 +39,9 @@ with open(path, 'w') as f:
     json.dump(settings, f, indent=2)
 "
 
+# writing guidance that Claude loads in every session
+ln -s $(pwd)/claude/CLAUDE.md ~/.claude/CLAUDE.md
+
 # Claude skills kept in claude/skills, linked so that edits in the repo apply at once
 mkdir -p ~/.claude/skills
 for skill in claude/skills/*/; do
@@ -46,9 +49,3 @@ for skill in claude/skills/*/; do
   rm -rf ~/.claude/skills/"$name"
   ln -s "$(pwd)/claude/skills/$name" ~/.claude/skills/"$name"
 done
-
-# Simple English writing plugin (trimmed copy in claude/plugins, no Stop reply check)
-if command -v claude >/dev/null; then
-  claude plugin marketplace add "$(pwd)/claude"
-  claude plugin install simple-english@dotfiles
-fi
