@@ -116,9 +116,16 @@ changed="$(find "$cwd" -xdev -type f -newer "$marker" \
   -not -path '*/.venv/*' -not -path '*/target/*' 2>/dev/null | head -50)"
 rm -f "$marker"
 
+report_changed() {
+  [[ -n "$changed" ]] || return 0
+  echo "--- WARNING: these files changed while the reviewer ran. Inspect them (for example with git diff) before you continue:"
+  echo "$changed"
+}
+
 if ! jq -e . >/dev/null 2>&1 <<<"$out"; then
   echo "agy failed (exit $rc) after $(( $(date +%s) - start ))s:" >&2
   echo "$out" >&2
+  report_changed >&2
   exit 1
 fi
 
@@ -136,9 +143,6 @@ else
   fi
 fi
 
-if [[ -n "$changed" ]]; then
-  echo "--- WARNING: these files changed while the reviewer ran. Inspect them (for example with git diff) before you continue:"
-  echo "$changed"
-fi
+report_changed
 
 [[ "$(jq -r '.status // ""' <<<"$out")" == "SUCCESS" ]] || exit 1

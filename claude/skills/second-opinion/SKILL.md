@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Get an independent review or a second point of view from Google Gemini Neon (fast, cheap) or Gemini Carbon (slow, expensive, more capable) through the Antigravity CLI (agy). The reviewer can read files and run commands to explore, but it cannot write files. It returns findings, test scenarios, and ideas as text. Use it at your own discretion whenever another opinion helps, for example to review a diff or a plan before you ship it, to find missing test cases, to test a design decision or a root-cause theory, when you are stuck, or when the stakes are high. Also use it when the user asks for a review by Gemini, Neon, Carbon, Antigravity, agy, or "another model".
+description: Get an independent review or a second point of view from Google Gemini Neon (fast, cheap) or Gemini Carbon (slow, expensive, more capable) through the Antigravity CLI (agy). The reviewer can read files and run commands to explore. Its file-writing tool is blocked, but its shell commands can still change files. It returns findings, test scenarios, and ideas as text. Use it at your own discretion whenever another opinion helps, for example to review a diff or a plan before you ship it, to find missing test cases, to test a design decision or a root-cause theory, when you are stuck, or when the stakes are high. Also use it when the user asks for a review by Gemini, Neon, Carbon, Antigravity, agy, or "another model".
 ---
 
 # Second opinion from Gemini Neon or Carbon
@@ -106,7 +106,7 @@ Tests: `npm test -- webhooks`.
 
 The script starts `agy` with a permission rule that denies the `write_file` tool. This rule also blocks the edit tool. The reviewer can still run shell commands, so it can explore and run tests. The reviewer instructions tell it not to change files with shell commands.
 
-After each run, the script lists the files in the workspace that changed during the run. If you see a line that starts with `--- WARNING`, make sure that the change did not come from the reviewer. Use `git diff` and `git status`. If the reviewer changed a file, undo that change and tell the user.
+After each run, including a failed one, the script lists the files in the workspace that changed during the run. If the script itself is stopped early, it can't print the list, so check `git status` yourself. If you see a line that starts with `--- WARNING`, make sure that the change did not come from the reviewer. Use `git diff` and `git status`. If the reviewer changed a file, undo that change and tell the user.
 
 Tests and builds that the reviewer runs can create cache files, for example `__pycache__`. The script ignores common cache folders. Other build output can still appear in the warning.
 
